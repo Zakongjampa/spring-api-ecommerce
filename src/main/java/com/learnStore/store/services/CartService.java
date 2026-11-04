@@ -40,7 +40,13 @@ public class CartService {
         if(product== null){
             throw new ProductNotFoundException();
         }
-        cart.addItem(product);
+
+        var cartItem = cart.getCartItem(request.getProductId());
+        if (cartItem != null){
+            cartItem.setQuantity(cartItem.getQuantity() +1);
+        }else{
+            cart.addItem(product);
+        }
         cartRepository.save(cart);
         return cart;
     }
